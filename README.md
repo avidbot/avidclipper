@@ -1,38 +1,40 @@
 # avidclipper
 
-Программа для Windows, которая хранит последние секунды игры в памяти и сохраняет их в MP4 по горячей клавише. Написана на Rust. Для захвата использует DXGI или Windows Graphics Capture, для кодирования — Media Foundation. FFmpeg для работы не нужен.
+avidclipper is a Windows app that keeps recent gameplay in memory. Press a hotkey to save a clip as an MP4 file. Written in Rust, avidclipper uses DXGI or Windows Graphics Capture to capture frames and Media Foundation to encode video. It runs without FFmpeg.
 
-## Быстрый старт
+## Quick start
 
-1. Запусти `avidclipper.exe`. Значок появится в области уведомлений Windows.
-2. Дважды нажми на значок, чтобы открыть настройки. Выбери папку, длительность и горячую клавишу.
-3. Открой игру. Если она не распозналась, нажми Ctrl+Alt+G в её окне.
-4. Нажми Alt+X, чтобы сохранить последние 30 секунд. Это значения по умолчанию. Открыть папку клипов можно через меню значка в трее.
+1. Run `avidclipper.exe`. Its icon appears in the Windows system tray.
+2. Double-click the tray icon to open settings. Choose where to save clips, how long they should be, and which hotkey to use.
+3. Launch your game. If avidclipper doesn't detect it, press **Ctrl+Alt+G** while the game window is active.
+4. Press **Alt+X** to save the last **30 seconds** of gameplay. These are the default settings. To open your clips folder, right-click the tray icon and select the folder option.
 
-DXGI может захватить уведомления и другие окна поверх игры. При использовании Windows Graphics Capture возможна цветная рамка. По умолчанию записывается системный звук, микрофон выключен.
+DXGI may capture notifications and other windows that appear over the game. Windows Graphics Capture may display a colored border around the captured window. By default, avidclipper records system audio and leaves the microphone off.
 
-## Запись
+## Recording settings
 
-- Видео H.264 с частотой 30, 45 или 60 кадров в секунду.
-- Разрешение от 360p до 1080p. Битрейт можно задать отдельно или оставить в режиме «Авто».
-- Буфер от 2 до 300 секунд. При смене разрешения буфер заполняется заново.
-- Микшер для игры, Discord, остальных приложений, микрофона и общей громкости воспроизведения.
+- **Video** — H.264 at 30, 45, or 60 FPS.
+- **Resolution and bitrate** — Choose a resolution from 360p to 1080p. Set the bitrate independently or leave it on Auto.
+- **Replay buffer** — Keep 2 to 300 seconds of gameplay in memory. Changing the resolution clears the buffer, which then starts filling again.
+- **Audio mixer** — Adjust the game, Discord, other apps, and microphone separately. A master volume control adjusts overall playback audio.
 
-Настройки хранятся в `settings.txt` рядом с EXE. Для автоматического распознавания дополнительных игр помести рядом с EXE файл `games.txt` с именами процессов по одному на строку.
+avidclipper stores your settings in `settings.txt` next to the executable. To enable automatic detection for additional games, create a `games.txt` file in the same folder and add one process name per line.
 
-## Сборка
+## Build from source
 
-Понадобятся Windows x64, Rust 1.88 или новее и компоновщик для выбранной платформы Rust. Для MSVC установи Visual Studio Build Tools с компонентами C++ и Windows SDK.
+You'll need 64-bit Windows, Rust 1.88 or later, and a linker for your Rust target. For MSVC, install Visual Studio Build Tools with the C++ build tools and Windows SDK.
 
 ```powershell
 cargo build --release --locked
 .\target\release\avidclipper.exe
 ```
 
-Для проверки интерфейса без запуска захвата используй `avidclipper.exe --settings`. Тесты панели и обработки аудио можно запустить отдельно.
+To open the settings window without starting capture, run `.\target\release\avidclipper.exe --settings` from the project root.
+
+To run just the settings panel and audio routing tests, use the following command.
 
 ```powershell
 cargo test --release --locked -- panel_input levels_and_routing
 ```
 
-Часть интеграционных тестов требует графического адаптера, рабочего стола Windows или аудиоустройства. Звук затвора хранится в `src/shutter.b64` и встраивается в EXE при сборке.
+Some integration tests require a graphics adapter, an interactive Windows desktop, or an audio device. The build embeds the shutter sound from `src/shutter.b64` into the executable.
