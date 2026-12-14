@@ -110,7 +110,7 @@ pub unsafe fn run(vk: i32) -> windows::core::Result<()> {
     let h = CreateWindowExW(
         Default::default(),
         class.lpszClassName,
-        w!("avidclipper 9.2"),
+        w!("avidclipper 9.2.1"),
         WS_POPUP,
         0,
         0,

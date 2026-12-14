@@ -401,7 +401,7 @@ impl Panel {
             &format!("H.264  ·  {} FPS", self.fps),
         );
 
-        text(ui, 24., 540., 12., MUTED, "avidclipper  9.2");
+        text(ui, 24., 540., 12., MUTED, concat!("avidclipper  ", env!("CARGO_PKG_VERSION")));
         text(
             ui,
             226.,
