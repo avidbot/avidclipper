@@ -1,0 +1,16 @@
+cs2
+csgo
+dota2
+valorant-win64-shipping
+fortniteclient-win64-shipping
+gta5
+gta5_enhanced
+RobloxPlayerBeta
+RustClient
+r5apex
+RocketLeague
+Overwatch
+League of Legends
+TslGame
+Minecraft.Windows
+hl2

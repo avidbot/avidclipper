@@ -1,0 +1,16 @@
+/target/
+/build/
+/Clips/
+/LocalLow/
+/settings.txt
+*.exe
+*.dll
+*.zip
+*.mp4
+*.avi
+*.log
+*.pdb
+.env
+.env.*
+.vscode/
+.idea/
