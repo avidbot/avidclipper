@@ -236,7 +236,7 @@ dependencies = [
 
 [[package]]
 name = "avidclipper"
-version = "0.1.0"
+version = "9.2.0"
 dependencies = [
  "eframe",
  "egui",

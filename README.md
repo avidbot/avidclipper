@@ -2,6 +2,8 @@
 
 avidclipper is a Windows app that keeps recent gameplay in memory. Press a hotkey to save a clip as an MP4 file. Written in Rust, avidclipper uses DXGI or Windows Graphics Capture to capture frames and Media Foundation to encode video. It runs without FFmpeg.
 
+[Download for Windows x64](https://github.com/avidbot/avidclipper/releases/latest/download/avidclipper.exe) · [Releases and checksums](https://github.com/avidbot/avidclipper/releases) · [Build status](https://github.com/avidbot/avidclipper/actions/workflows/windows.yml)
+
 ## Quick start
 
 1. Run `avidclipper.exe`. Its icon appears in the Windows system tray.
