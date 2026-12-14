@@ -35,39 +35,6 @@ fn folder(name: &str) -> String {
         _ => name.to_owned(),
     }
 }
-fn process_name(hwnd: isize) -> String {
-    process_info(hwnd).0
-}
-fn process_info(hwnd: isize) -> (String, bool) {
-    let mut pid = 0;
-    unsafe {
-        GetWindowThreadProcessId(hwnd, &mut pid);
-        let h = OpenProcess(0x1000, 0, pid);
-        if h == 0 {
-            return ("Unknown".into(), false);
-        }
-        let mut buf = vec![0u16; 32768];
-        let mut len = buf.len() as u32;
-        let ok = QueryFullProcessImageNameW(h, 0, buf.as_mut_ptr(), &mut len);
-        CloseHandle(h);
-        if ok == 0 {
-            return ("Unknown".into(), false);
-        }
-        let path = PathBuf::from(String::from_utf16_lossy(&buf[..len as usize]));
-        let steam = path
-            .to_string_lossy()
-            .to_ascii_lowercase()
-            .contains(r"\steamapps\common\");
-        (
-            String::from(
-                path.file_stem()
-                    .and_then(|s| s.to_str())
-                    .unwrap_or("Unknown"),
-            ),
-            steam,
-        )
-    }
-}
 fn key_name(code: i32) -> Option<String> {
     Some(
         match code {
@@ -127,11 +94,6 @@ fn settings_test() {
     assert_eq!(keycode("X"), Some(88));
     assert_eq!(keycode("F8"), Some(119));
     assert_eq!(keycode("Mouse5"), Some(6));
-    println!(
-        "{:?} {}",
-        videos().unwrap(),
-        process_name(unsafe { GetForegroundWindow() })
-    );
 }
 
 fn pressed(k: i32) -> bool {
@@ -175,27 +137,4 @@ fn minecraft_detection() {
     assert!(!minecraft_java("java", "Editor"));
     assert!(!minecraft_java("chrome", "Minecraft 1.8.9"));
     assert_eq!(folder("Minecraft.Windows"), "Minecraft");
-}
-fn pick(games: &[String]) -> Option<(isize, String)> {
-    let h = unsafe { GetForegroundWindow() };
-    if h == 0 {
-        return None;
-    }
-    let (name, steam) = process_info(h);
-    if matches!(
-        name.as_str(),
-        "Unknown" | "explorer" | "ShellExperienceHost" | "clipper" | "avidclipper" | ""
-    ) {
-        return None;
-    }
-    let game = game_folder(h, &name);
-    if game == "Minecraft"
-        || steam
-        || games.iter().any(|g| g.eq_ignore_ascii_case(&name))
-        || (pressed(17) && pressed(18) && pressed(71))
-    {
-        Some((h, game))
-    } else {
-        None
-    }
 }

@@ -13,6 +13,12 @@ avidclipper is a Windows app that keeps recent gameplay in memory. Press a hotke
 
 DXGI may capture notifications and other windows that appear over the game. Windows Graphics Capture may display a colored border around the captured window. By default, avidclipper records system audio and leaves the microphone off.
 
+## Game detection
+
+avidclipper checks the foreground window and its executable path. It recognizes common Steam, Epic Games, Xbox, Ubisoft, GOG, EA, Origin, and Riot library layouts. For custom installations, it also looks for nearby game metadata such as `MicrosoftGame.config` or `.egstore`. Minecraft Java detection checks the window title so other Java apps can stay open.
+
+These rules are heuristic. An unrelated program inside a game folder may still match. If a game is missed, press **Ctrl+Alt+G** in its window or add its executable name to `games.txt` and restart avidclipper. The file accepts names with or without the `.exe` extension and ignores lines starting with `#`.
+
 ## Recording settings
 
 - **Video** — H.264 at 30, 45, or 60 FPS.

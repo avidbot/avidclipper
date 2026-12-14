@@ -31,7 +31,7 @@ jobs:
       - name: Build Windows x64 executable
         run: cargo build --release --locked
       - name: Run tests without desktop or capture devices
-        run: cargo test --release --locked -- panel_input embedded_shutter settings_test levels_and_routing minecraft_detection keep_decodable delayed_mixer_does_not_block_video late_audio_cannot_shift_video --test-threads=1
+        run: cargo test --release --locked -- panel_input embedded_shutter settings_test levels_and_routing minecraft_detection detection::tests keep_decodable delayed_mixer_does_not_block_video late_audio_cannot_shift_video --test-threads=1
       - name: Package and checksum
         shell: pwsh
         run: |

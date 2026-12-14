@@ -1,4 +1,5 @@
 #![windows_subsystem = "windows"]
+mod detection;
 mod mixer;
 mod mp4;
 mod native;
@@ -231,13 +232,6 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         Some("45") => 45,
         _ => 60,
     };
-    let games: Vec<_> = (include_str!("../games.txt").to_owned()
-        + "\n"
-        + &fs::read_to_string("games.txt").unwrap_or_default())
-        .lines()
-        .map(|s| s.trim().trim_end_matches(".exe").to_owned())
-        .collect();
-
     let root = match lines
         .next()
         .filter(|p| std::path::Path::new(p).is_absolute())
@@ -281,15 +275,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut worker = Writer::start()?;
     let mut last: Option<(String, Replay, bool, u32)> = None;
     let mut allow_direct = true;
-    let mut manual = (0, String::new());
+    let mut detector = detection::Detector::new();
     while !tray::QUIT.load(Acquire) {
-        let fg = unsafe { GetForegroundWindow() };
-        let selected =
-            if fg != 0 && fg == manual.0 && game_folder(fg, &process_name(fg)) == manual.1 {
-                Some((fg, game_folder(fg, &process_name(fg))))
-            } else {
-                pick(&games)
-            };
+        let selected = detector.pick();
         if tray::SAVE.swap(false, AcqRel) {
             if let Some((name, ring, _, _)) = last.as_ref() {
                 save(&mut worker, &tray::root(), name, ring.snapshot())
@@ -302,7 +290,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             thread::park_timeout(Duration::from_millis(80));
             continue;
         };
-        manual = (h, name.clone());
+
         let (seconds, fps, key) = tray::config();
         let quality = tray::QUALITY.load(Acquire);
         let format = Format::new(tray::HEIGHT.load(Acquire), quality);
